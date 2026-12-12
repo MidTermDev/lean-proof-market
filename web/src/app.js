@@ -1179,7 +1179,7 @@ function launchChrome() {
   const brand = $("nav").querySelector(".brand"); brand.setAttribute("aria-label", "Lean Launch"); brand.querySelector("span").textContent = "Launch";
   $("nav").querySelector(".tabs").innerHTML = `<a href="/" data-view="llist">Presales</a><a href="/new" data-view="lnew">Launch a token</a><a href="/mine" data-view="lmine">My presales</a><a href="/check" data-view="lcheck">Check</a><a href="${esc(PROOFS_SITE)}/" class="minor hide-s">Proofs ↗</a>`;
   document.querySelector("footer .wrap > span").textContent = "Lean Launch · fair presales on Solana · open source";
-  document.querySelector("footer nav").innerHTML = `<a href="/check">What is checked</a><a href="${esc(PROOFS_SITE)}/">Lean Proofs</a><a href="${esc(PROOFS_SITE)}/#assumptions">Assumptions</a><a href="https://github.com/MidTermDev/lean-proofs" target="_blank" rel="noopener">GitHub</a><a href="https://amm.leanclient.app" target="_blank" rel="noopener">Lean AMM</a>`;
+  document.querySelector("footer nav").innerHTML = `<a href="/check">What is checked</a><a href="${esc(PROOFS_SITE)}/">Lean Proofs</a><a href="${esc(PROOFS_SITE)}/#assumptions">Assumptions</a><a href="https://github.com/Lean-Client/lean-proofs" target="_blank" rel="noopener">GitHub</a><a href="https://amm.leanclient.app" target="_blank" rel="noopener">Lean AMM</a>`;
   for (const v of document.querySelectorAll(".view")) if (v.id !== "view-launch") v.remove();
   C.cluster = "mainnet-beta";
 }

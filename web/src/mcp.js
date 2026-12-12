@@ -240,7 +240,7 @@ export function launchTools({ pins, verify, fetchFn = fetch, allowCustomRpc = tr
   tool("replay_proofs", "The exact commands to rebuild the launch program, check it is the deployed build, and replay every proof yourself with Lean's kernel and a second independent kernel. One honest replay is enough.", { cluster: P.cluster }, [], async (a) => {
     const c = cl(a);
     return { steps: [
-      { do: "Get the source at the deployed commit", run: ["git clone https://github.com/MidTermDev/lean-launch && cd lean-launch"], note: "If this repository is not public yet, ask the operator; the published build hashes below still let you check the chain." },
+      { do: "Get the source at the deployed commit", run: ["git clone https://github.com/Lean-Client/lean-launch && cd lean-launch"], note: "If this repository is not public yet, ask the operator; the published build hashes below still let you check the chain." },
       { do: "The toolchain", run: ["cat lean-toolchain   # Lean 4 version pinned", "lake exe cache get || true"] },
       { do: "The program's bytes are the published build", run: ["make check-built   # the Lean definitions compile to build/*.so; sha256sum -c build/SHA256SUMS"], published: pinOf(c).programs.map((p) => ({ venue: VENUE_NAME[p.venue], program: p.program, sha256: p.build, size: p.size })) },
       { do: "Dump the deployed program and compare", run: pinOf(c).programs.map((p) => `solana program dump -u ${c === "devnet" ? "d" : "m"} ${p.program} ${VENUE_NAME[p.venue]}.so && head -c ${p.size} ${VENUE_NAME[p.venue]}.so | sha256sum   # expect ${p.build}`) },
