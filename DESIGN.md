@@ -595,7 +595,7 @@ bounty.json            required: {"version":1, "env":"<name>", "cluster":"mainne
   file must equal it).
 
 **Checker environment** (`env`): an OCI image built by CI from `checker/env/<name>/Dockerfile` and pushed to
-`ghcr.io/midtermdev/lean-proof-env`; `env_hash` = the 32 bytes of its `sha256:` digest. *Until CI pushes it*,
+`ghcr.io/lean-client/lean-proof-env`; `env_hash` = the 32 bytes of its `sha256:` digest. *Until CI pushes it*,
 `checker/envs.json` holds the local image ID of the image built on the devnet checker host, and the CI workflow
 waits in `checker/env/ci.yml` (to move to `.github/workflows/`). It contains the official Lean
 release (tarball sha256 pinned), Node (for the kit's `spec-gen.mjs`), and a prebuilt, read-only Lake workspace with the
